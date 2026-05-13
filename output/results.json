@@ -1,5 +1,28 @@
 [
   {
+    "id": 1,
+    "source": "Email",
+    "raw_message": "Hi, I've been getting a 403 Forbidden error every time I try to log in since last Tuesday's platform update. This is blocking my entire team. Account: arcvault.io/user/jsmith",
+    "category": "Bug Report",
+    "priority": "High",
+    "confidence_score": 0.98,
+    "core_issue": "User and their team are blocked from logging in due to a 403 Forbidden error after the last platform update.",
+    "extracted_entities": {
+      "account_id": "arcvault.io/user/jsmith",
+      "invoice_number": null,
+      "error_code": "403",
+      "other": [
+        "last Tuesday's platform update"
+      ]
+    },
+    "urgency_signal": "High \u2014 multiple users blocked from login, recent platform update likely the cause, and user reports team-wide impact.",
+    "routing_queue": "Engineering",
+    "escalation_flag": false,
+    "escalation_reason": null,
+    "summary": "User jsmith and their entire team have been unable to log in since the last platform update due to a 403 Forbidden error. This suggests a potential regression or permissions issue introduced in the update, requiring immediate attention from Engineering to resolve the login issue and restore access.",
+    "processed_at": "2026-05-13T16:31:42Z"
+  },
+  {
     "id": 2,
     "source": "Web Form",
     "raw_message": "Feature request: we'd love a bulk export option for audit logs. Right now we have to download them one by one which is really painful for our compliance team during quarterly reviews.",
@@ -22,15 +45,41 @@
     "routing_queue": "Product",
     "escalation_flag": false,
     "escalation_reason": null,
-    "summary": "The customer is requesting a new feature to allow for bulk export of audit logs, which would simplify their quarterly review process. Currently, they have to download logs one by one, causing friction for their compliance team. This is a feature enhancement request with no immediate urgency but potential for improving user experience and compliance efficiency.",
-    "processed_at": "2026-05-13T15:56:32Z"
+    "summary": "The customer is requesting a new feature to allow for bulk export of audit logs, which would simplify their quarterly review process. Currently, they have to download logs one by one, causing friction for their compliance team. This is a nice-to-have feature that could improve user experience and should be considered for future development.",
+    "processed_at": "2026-05-13T16:31:43Z"
+  },
+  {
+    "id": 3,
+    "source": "Support Portal",
+    "raw_message": "Invoice #8821 charged us $1,240 this month but our contract rate is $980/month. That's a $260 overcharge. Please review and issue a credit. This needs to be resolved before our finance close on Friday.",
+    "category": "Billing Issue",
+    "priority": "High",
+    "confidence_score": 0.98,
+    "core_issue": "Customer reports an overcharge of $260 on their monthly invoice.",
+    "extracted_entities": {
+      "account_id": null,
+      "invoice_number": "8821",
+      "error_code": null,
+      "other": [
+        "$1,240",
+        "$980",
+        "$260",
+        "Friday"
+      ]
+    },
+    "urgency_signal": "High \u2014 billing discrepancy with a specific deadline for resolution before finance close.",
+    "routing_queue": "Billing",
+    "escalation_flag": true,
+    "escalation_reason": "Billing discrepancy of $980.00 exceeds $500 threshold",
+    "summary": "The customer is disputing a $260 overcharge on their recent invoice, citing a contract rate of $980/month. They are requesting a review and credit, with a deadline for resolution before their finance close on Friday. This requires prompt attention to avoid further escalation and potential impact on the customer's financial close process.",
+    "processed_at": "2026-05-13T16:31:45Z"
   },
   {
     "id": 4,
     "source": "Email",
     "raw_message": "Can you walk me through how to set up SSO with Okta? We just got approval to roll it out company-wide and I want to make sure I configure the SAML settings correctly in ArcVault.",
     "category": "Technical Question",
-    "priority": "Low",
+    "priority": "Medium",
     "confidence_score": 0.9,
     "core_issue": "Customer needs guidance on setting up SSO with Okta in ArcVault.",
     "extracted_entities": {
@@ -43,12 +92,12 @@
         "company-wide rollout"
       ]
     },
-    "urgency_signal": "Low \u2014 the customer is seeking general guidance on a feature setup, with no indication of an active issue or outage.",
+    "urgency_signal": "Medium \u2014 customer is seeking configuration assistance for a company-wide rollout, but there's no indication of an immediate production impact or error.",
     "routing_queue": "IT/Security",
     "escalation_flag": false,
     "escalation_reason": null,
-    "summary": "The customer is looking to set up Single Sign-On with Okta in ArcVault and needs assistance with configuring the SAML settings. They have recently received approval for a company-wide rollout and want to ensure correct setup. Support should provide documentation or step-by-step instructions to help the customer successfully integrate Okta with ArcVault.",
-    "processed_at": "2026-05-13T15:56:34Z"
+    "summary": "The customer is preparing to roll out Okta SSO company-wide and needs step-by-step guidance on configuring SAML settings within ArcVault. They are seeking support to ensure correct setup. A timely response with clear instructions will help prevent potential issues and ensure a smooth rollout.",
+    "processed_at": "2026-05-13T16:31:47Z"
   },
   {
     "id": 5,
@@ -73,7 +122,7 @@
     "routing_queue": "Engineering",
     "escalation_flag": true,
     "escalation_reason": "Escalation keyword detected: 'outage'",
-    "summary": "All 40 users at this organisation have been unable to access the dashboard and reports since 2pm EST, constituting a production outage. The customer reports active business impact and is using urgent language. This requires immediate escalation to Engineering and an incident response.",
-    "processed_at": "2026-05-13T15:56:35Z"
+    "summary": "A complete dashboard outage has been reported, affecting all 40 users in the organisation since 2pm EST. The customer indicates this is a production outage and requests immediate escalation, suggesting significant business impact. This requires immediate attention from Engineering to restore access to the dashboard and reports.",
+    "processed_at": "2026-05-13T16:31:47Z"
   }
 ]

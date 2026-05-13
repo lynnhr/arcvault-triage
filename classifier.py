@@ -48,8 +48,7 @@ def classify(client: Groq, message: dict) -> dict:
         ],
     )
 
-    raw_text = response.choices[0].message.content.strip()
-    raw_text = re.sub(r",\s*([}\]])", r"\1", raw_text)
+    raw_text = _clean(response.choices[0].message.content)
 
     try:
         result = json.loads(raw_text)
@@ -58,6 +57,26 @@ def classify(client: Groq, message: dict) -> dict:
 
     _validate(result, message["id"])
     return result
+
+
+def _clean(raw: str) -> str:
+    """Normalize a raw LLM response to valid JSON.
+
+    Handles markdown fences, preamble text, and trailing commas.
+    """
+    text = raw.strip()
+    # Strip markdown code fences (```json ... ``` or ``` ... ```)
+    text = re.sub(r"^```(?:json)?\s*", "", text)
+    text = re.sub(r"\s*```$", "", text)
+    text = text.strip()
+    # Extract the outermost JSON object in case there is preamble/postamble text
+    start = text.find("{")
+    end = text.rfind("}")
+    if start != -1 and end != -1:
+        text = text[start : end + 1]
+    # Remove trailing commas before } or ]
+    text = re.sub(r",\s*([}\]])", r"\1", text)
+    return text
 
 
 def _validate(result: dict, message_id: int) -> None:
