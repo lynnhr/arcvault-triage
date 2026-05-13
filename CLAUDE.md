@@ -1,8 +1,7 @@
 # ArcVault AI Triage Pipeline
 
 ## Project Overview
-Take-home technical assessment for Valsoft / Aspire Software (AI Engineer role).
-We are building an end-to-end AI-powered intake and triage pipeline for a fictional B2B company called ArcVault.
+ArcVault is a fictional B2B SaaS company. This pipeline automates the intake and triage of inbound customer support messages.
 The pipeline automatically classifies, enriches, routes, and escalates inbound customer messages using the Groq API.
 
 ## What This Project Does
@@ -115,6 +114,7 @@ Every record must have exactly these fields:
 - Always parse and validate the LLM's JSON response before saving
 - If API call fails, log the error clearly and continue to next message
 - Print progress to terminal for each message so the Loom demo is clear
+- The JSON cleaning function in classifier.py is required — do not remove it. It strips trailing commas from LLM responses before parsing.
 
 ## LLM Rules
 - Model: llama-3.3-70b-versatile

@@ -42,13 +42,21 @@ def classify(client: Groq, message: dict) -> dict:
     response = client.chat.completions.create(
         model=MODEL,
         temperature=TEMPERATURE,
+        response_format={"type": "json_object"},
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": user_prompt},
         ],
     )
 
-    raw_text = _clean(response.choices[0].message.content)
+    choice = response.choices[0]
+    if choice.finish_reason == "length":
+        raise ValueError(
+            f"LLM response for message {message['id']} was cut off (finish_reason=length). "
+            "The model hit a token limit before completing the JSON."
+        )
+
+    raw_text = _clean(choice.message.content)
 
     try:
         result = json.loads(raw_text)
@@ -65,16 +73,13 @@ def _clean(raw: str) -> str:
     Handles markdown fences, preamble text, and trailing commas.
     """
     text = raw.strip()
-    # Strip markdown code fences (```json ... ``` or ``` ... ```)
     text = re.sub(r"^```(?:json)?\s*", "", text)
     text = re.sub(r"\s*```$", "", text)
     text = text.strip()
-    # Extract the outermost JSON object in case there is preamble/postamble text
     start = text.find("{")
     end = text.rfind("}")
     if start != -1 and end != -1:
         text = text[start : end + 1]
-    # Remove trailing commas before } or ]
     text = re.sub(r",\s*([}\]])", r"\1", text)
     return text
 

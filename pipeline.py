@@ -59,7 +59,7 @@ def run_pipeline() -> None:
     results = []
     total = len(MESSAGES)
 
-    print(f"\nArcVault Triage Pipeline — processing {total} messages\n{'─' * 50}")
+    print(f"\nArcVault Triage Pipeline - processing {total} messages\n{'-' * 50}")
 
     for message in MESSAGES:
         msg_id = message["id"]
@@ -73,17 +73,17 @@ def run_pipeline() -> None:
 
             flag = " ESCALATED" if record["escalation_flag"] else ""
             print(
-                f"       → {record['category']} | {record['priority']} | "
+                f"       -> {record['category']} | {record['priority']} | "
                 f"confidence {record['confidence_score']:.0%} | "
                 f"queue: {record['routing_queue']}{flag}"
             )
 
         except Exception as e:
             logger.error("Message %d failed: %s", msg_id, e)
-            print(f"       → ERROR (skipped) — see log above")
+            print(f"       -> ERROR (skipped) - see log above")
 
     OUTPUT_PATH.write_text(json.dumps(results, indent=2), encoding="utf-8")
-    print(f"\n{'─' * 50}")
+    print(f"\n{'-' * 50}")
     print(f"Done. {len(results)}/{total} records saved to {OUTPUT_PATH}\n")
 
 
