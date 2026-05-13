@@ -56,11 +56,16 @@ def get_escalation(category: str, confidence_score: float, raw_message: str) -> 
 
 
 def _detect_billing_discrepancy(raw_message: str) -> float | None:
-    """Extract dollar amounts from a message and return the largest pairwise difference.
+    """Extract dollar amounts and return the difference between the two largest.
 
+    Sorting and taking the top two excludes any explicitly stated discrepancy amount,
+    which is always smaller than both the charged and contract figures.
     Returns None if fewer than two amounts are found.
     """
-    amounts = [float(m.replace(",", "")) for m in re.findall(r"\$([0-9,]+(?:\.[0-9]{1,2})?)", raw_message)]
+    amounts = sorted(
+        [float(m.replace(",", "")) for m in re.findall(r"\$([0-9,]+(?:\.[0-9]{1,2})?)", raw_message)],
+        reverse=True,
+    )
     if len(amounts) < 2:
         return None
-    return max(amounts) - min(amounts)
+    return amounts[0] - amounts[1]
