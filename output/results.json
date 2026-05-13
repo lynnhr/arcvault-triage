@@ -6,22 +6,21 @@
     "category": "Bug Report",
     "priority": "High",
     "confidence_score": 0.98,
-    "core_issue": "User and their team are blocked from logging in due to a 403 Forbidden error post-platform update.",
+    "core_issue": "User and their team are blocked from logging in due to a 403 Forbidden error after the last platform update.",
     "extracted_entities": {
       "account_id": "arcvault.io/user/jsmith",
       "invoice_number": null,
       "error_code": "403",
       "other": [
-        "last Tuesday",
-        "platform update"
+        "last Tuesday's platform update"
       ]
     },
-    "urgency_signal": "High \u2014 multiple users blocked from login, recent platform update likely cause, significant business impact.",
+    "urgency_signal": "High \u2014 entire team blocked from logging in, suggesting a critical access issue post-update.",
     "routing_queue": "Engineering",
     "escalation_flag": false,
     "escalation_reason": null,
-    "summary": "User jsmith and their entire team have been unable to log in since the last platform update due to a 403 Forbidden error. This suggests a potential regression or permissions issue introduced in the update, requiring immediate attention from Engineering to resolve the login issue and restore access.",
-    "processed_at": "2026-05-13T17:22:29Z"
+    "summary": "User jsmith and their team are experiencing a 403 Forbidden error when trying to log in, which started after the last platform update. This issue is blocking their access to the platform entirely, indicating a high-priority bug that needs immediate attention from Engineering.",
+    "processed_at": "2026-05-13T20:12:56Z"
   },
   {
     "id": 2,
@@ -30,7 +29,7 @@
     "category": "Feature Request",
     "priority": "Low",
     "confidence_score": 0.98,
-    "core_issue": "Request for bulk export functionality for audit logs to ease compliance reviews.",
+    "core_issue": "Request for bulk export functionality for audit logs to simplify quarterly reviews.",
     "extracted_entities": {
       "account_id": null,
       "invoice_number": null,
@@ -46,8 +45,8 @@
     "routing_queue": "Product",
     "escalation_flag": false,
     "escalation_reason": null,
-    "summary": "The customer is requesting a new feature to allow for bulk export of audit logs, which would simplify their quarterly compliance reviews. Currently, they have to download logs one by one, causing inefficiency. This is a feature enhancement request with no immediate production impact.",
-    "processed_at": "2026-05-13T17:22:32Z"
+    "summary": "The customer is requesting a new feature to allow for bulk export of audit logs, which would improve their compliance team's efficiency during quarterly reviews. This is not a critical issue but rather a feature enhancement to improve user experience.",
+    "processed_at": "2026-05-13T20:12:57Z"
   },
   {
     "id": 3,
@@ -56,7 +55,7 @@
     "category": "Billing Issue",
     "priority": "High",
     "confidence_score": 0.98,
-    "core_issue": "Customer reports an overcharge of $260 on their monthly invoice.",
+    "core_issue": "Customer reports being overcharged $260 on their monthly invoice.",
     "extracted_entities": {
       "account_id": null,
       "invoice_number": "8821",
@@ -68,12 +67,12 @@
         "Friday"
       ]
     },
-    "urgency_signal": "High \u2014 billing discrepancy with a significant overcharge and a tight deadline before finance close on Friday.",
+    "urgency_signal": "High \u2014 billing discrepancy with a specific deadline for resolution before finance close on Friday.",
     "routing_queue": "Billing",
     "escalation_flag": false,
     "escalation_reason": null,
-    "summary": "The customer is disputing invoice #8821, claiming an overcharge of $260 above their contracted monthly rate of $980. They require a review, correction, and credit before their finance close on Friday to avoid further complications.",
-    "processed_at": "2026-05-13T17:22:33Z"
+    "summary": "The customer is disputing invoice #8821, claiming an overcharge of $260 above their contracted monthly rate of $980. They require a review, correction, and credit issuance before their finance close on Friday to avoid further complications.",
+    "processed_at": "2026-05-13T20:13:01Z"
   },
   {
     "id": 4,
@@ -97,8 +96,8 @@
     "routing_queue": "IT/Security",
     "escalation_flag": false,
     "escalation_reason": null,
-    "summary": "The user is preparing to roll out Okta SSO company-wide and needs guidance on configuring SAML settings within ArcVault. They are seeking a walkthrough to ensure correct setup. Support should provide step-by-step instructions or direct the user to relevant documentation to facilitate a smooth rollout.",
-    "processed_at": "2026-05-13T17:22:34Z"
+    "summary": "The user is looking to set up Single Sign-On with Okta across their company and needs guidance on configuring SAML settings within ArcVault. They've recently received approval for the rollout, suggesting a need for timely support to ensure a smooth implementation. Support should provide step-by-step instructions or resources for configuring Okta SSO with ArcVault.",
+    "processed_at": "2026-05-13T20:13:03Z"
   },
   {
     "id": 5,
@@ -123,6 +122,6 @@
     "escalation_flag": true,
     "escalation_reason": "Escalation keyword detected: 'outage'",
     "summary": "All 40 users at this organisation have been unable to access the dashboard and reports since 2pm EST, constituting a full production outage. The customer reports active business impact and is using urgent language. This requires immediate escalation to Engineering and an incident response.",
-    "processed_at": "2026-05-13T17:22:35Z"
+    "processed_at": "2026-05-13T20:13:05Z"
   }
 ]

@@ -10,7 +10,7 @@
 - `output/results.json` : structured output for all 5 messages
 - `prompts.md` : prompt documentation with reasoning
 - `README.md` : this file, architecture write-up
-- Loom recording : [link here]
+- Loom recording : https://www.loom.com/share/61259d4455ff4db8a9509c3b348e6892
 
 ---
 
