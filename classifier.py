@@ -2,6 +2,7 @@
 
 import json
 import logging
+import re
 from groq import Groq
 from prompts import SYSTEM_PROMPT, build_user_prompt
 
@@ -48,6 +49,7 @@ def classify(client: Groq, message: dict) -> dict:
     )
 
     raw_text = response.choices[0].message.content.strip()
+    raw_text = re.sub(r",\s*([}\]])", r"\1", raw_text)
 
     try:
         result = json.loads(raw_text)
