@@ -119,7 +119,7 @@ One known issue: Llama 3.3 occasionally produces trailing commas in JSON arrays,
 
 ---
 
-## Phase 2 — What I Would Add Next
+## Phase 2 : What I Would Add Next
 
 - **Feedback loop:** Let agents mark a classification as incorrect. Feed those corrections back into few shot examples to improve accuracy over time.
 - **Duplicate detection:** Flag messages that look like follow-ups to an existing open ticket.
